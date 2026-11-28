@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+from __future__ import print_function
+
 import sys
 import re
 
@@ -49,11 +51,11 @@ def main():
     nloops = len([c for c in code if c == '['])
     d = loopstats(code)
 
-    print "clearloop", nclearloops, nall, "%.2f" % (float(nclearloops) / nall)
-    print "scanloop", nscanloops, nall, "%.2f" % (float(nscanloops) / nall)
-    print "contract", ncontract, nall, "%.2f" % (float(ncontract) / nall)
-    print "reposloop", d['nrepos'], nloops, "%.2f" % (float(d['nrepos']) / nloops)
-    print "leafloop", d['nleaf'], nloops, "%.2f" % (float(d['nleaf']) / nloops)
+    print("clearloop", nclearloops, nall, "%.2f" % (float(nclearloops) / nall))
+    print("scanloop", nscanloops, nall, "%.2f" % (float(nscanloops) / nall))
+    print("contract", ncontract, nall, "%.2f" % (float(ncontract) / nall))
+    print("reposloop", d['nrepos'], nloops, "%.2f" % (float(d['nrepos']) / nloops))
+    print("leafloop", d['nleaf'], nloops, "%.2f" % (float(d['nleaf']) / nloops))
 
     return 0
 

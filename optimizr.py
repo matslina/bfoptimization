@@ -48,7 +48,7 @@ def main():
             return 1
         ir = opts[x](ir)
 
-    print ir_to_c(ir)
+    print(ir_to_c(ir))
 
     return 0
 

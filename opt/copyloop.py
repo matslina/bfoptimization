@@ -1,4 +1,4 @@
-from multiloop import opt_multiloop
+from .multiloop import opt_multiloop
 
 
 def opt_copyloop(ir):

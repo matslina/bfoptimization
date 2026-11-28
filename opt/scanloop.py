@@ -1,4 +1,4 @@
-from ir import *
+from .ir import *
 
 
 def opt_scanloop(ir):
@@ -6,7 +6,8 @@ def opt_scanloop(ir):
     out = ir[:2]
 
     for op in ir[2:]:
-        if (op.__class__ == Close and
+        if (len(out) >= 2 and
+            op.__class__ == Close and
             out[-2].__class__ == Open and
             out[-1].__class__ in (Left, Right) and
             out[-1].x == 1):
