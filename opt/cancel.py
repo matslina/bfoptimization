@@ -1,4 +1,4 @@
-from ir import *
+from .ir import *
 
 
 def opt_cancel(ir):

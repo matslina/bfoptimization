@@ -51,7 +51,7 @@ def ir_to_c(ir):
              Copy: 'mem[p+%(off)d] += mem[p];',
              Mul: 'mem[p+%(off)d] += mem[p] * %(factor)d;',
              ScanLeft: 'p -= (long)((void *)(mem + p) - memrchr(mem, 0, p+1));',
-             ScanRight: 'p += (long)(memchr(mem+p, 0, sizeof(mem)) - (void *)(mem+p));'}
+             ScanRight: 'p += (long)(memchr(mem+p, 0, sizeof(mem) - p) - (void *)(mem+p));'}
 
     woff = {Add: 'mem[p+%(offset)d] += %(x)d;',
             Sub: 'mem[p+%(offset)d] -= %(x)d;',
@@ -61,7 +61,8 @@ def ir_to_c(ir):
 
     code = [(woff if getattr(op, 'offset', 0) else plain)[op.__class__] % op._asdict()
             for op in ir]
-    code.insert(0, '\n'.join(['#include <stdio.h>',
+    code.insert(0, '\n'.join(['#define _GNU_SOURCE',
+                              '#include <stdio.h>',
                               '#include <string.h>',
                               'unsigned char mem[65536];',
                               'int main() {',

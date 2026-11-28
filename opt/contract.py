@@ -1,4 +1,4 @@
-from ir import *
+from .ir import *
 
 
 def opt_contract(ir):
@@ -9,6 +9,8 @@ def opt_contract(ir):
     into 4 IR instructions: Right(3), Add(3), Left(3), Sub(3).
     """
 
+    if not ir:
+        return []
     optimized = [ir[0]]
 
     for op in ir[1:]:

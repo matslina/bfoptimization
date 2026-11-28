@@ -1,4 +1,4 @@
-from ir import *
+from .ir import *
 
 
 def opt_multiloop(ir, onlycopy=False):
@@ -49,9 +49,9 @@ def opt_multiloop(ir, onlycopy=False):
         mem, p = {}, 0
         for op in ir[i + 1:j]:
             if isinstance(op, Add):
-                mem[p + op.offset] = mem.get(p, 0) + op.x
+                mem[p + op.offset] = mem.get(p + op.offset, 0) + op.x
             elif isinstance(op, Sub):
-                mem[p + op.offset] = mem.get(p, 0) - op.x
+                mem[p + op.offset] = mem.get(p + op.offset, 0) - op.x
             elif isinstance(op, Right):
                 p += op.x
             elif isinstance(op, Left):
@@ -70,7 +70,7 @@ def opt_multiloop(ir, onlycopy=False):
         # a copy loop while [->>+>+++<<<] is a multiplication loop,
         # since the latter adds the current cell's value times 3 to
         # the third cell.
-        if onlycopy and set(mem.values() + [1]) != set([1]):
+        if onlycopy and any(v != 1 for v in mem.values()):
             i = j
             continue
 
@@ -78,6 +78,6 @@ def opt_multiloop(ir, onlycopy=False):
         optblock = [Copy(p) if onlycopy else Mul(p, mem[p])
                     for p in mem]
         ir = ir[:i] + optblock + [Clear(0)] + ir[j + 1:]
-        i += len(optblock) + 2
+        i += len(optblock) + 1
 
     return ir
